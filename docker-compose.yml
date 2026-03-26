@@ -1,3 +1,5 @@
+version: "3"
+
 services:
   frontend:
     build: ./frontend
@@ -8,14 +10,8 @@ services:
     build: ./backend
     ports:
       - "5000:5000"
+    depends_on:
+      - mongo
 
   mongo:
     image: mongo
-
-  nginx:
-    build: ./nginx
-    ports:
-      - "80:80"
-    depends_on:
-      - frontend
-      - backend
