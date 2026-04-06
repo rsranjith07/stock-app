@@ -1,4 +1,4 @@
-name: 🚀 Auto Deploy
+name: 🚀 Stock App Deploy
 
 on:
   push:
@@ -13,21 +13,21 @@ jobs:
       - name: 📥 Checkout
         uses: actions/checkout@v3
 
-      - name: 📥 Pull Latest
+      - name: 📥 Pull Latest Code
         run: |
-          cd ~/new-project
+          cd ~/stock-app
           git pull origin main
 
-      - name: 📦 Install
+      - name: 📦 Install Frontend
         run: |
-          cd ~/new-project
+          cd ~/stock-app/frontend
           npm install
 
-      - name: 🏗️ Build
+      - name: 🏗️ Build Frontend
         run: |
-          cd ~/new-project
+          cd ~/stock-app/frontend
           npm run build
 
       - name: 🔄 Restart
         run: |
-          pm2 restart all || echo "no pm2"
+          pm2 restart stock-app || echo "no pm2"
